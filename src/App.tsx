@@ -4,6 +4,7 @@ import { FileCard } from './components/FileCard'
 import { Header } from './components/Header'
 import { LockIcon } from './components/icons'
 import { OutputPanel } from './components/OutputPanel'
+import { TapeMarquee } from './components/TapeMarquee'
 import { useOcrJob } from './hooks/useOcrJob'
 import { useTheme } from './hooks/useTheme'
 import { validateFile, type DocumentKind } from './lib/validateFile'
@@ -51,7 +52,7 @@ export default function App() {
   }, [reset, state.status])
 
   return (
-    <div className="flex min-h-full flex-col">
+    <div className="flex min-h-full flex-col overflow-x-clip">
       <Header theme={theme} onToggleTheme={toggle} />
 
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
@@ -68,6 +69,8 @@ export default function App() {
             leaves it.
           </p>
         </div>
+
+        <TapeMarquee />
 
         <div className="space-y-4">
           {file && kind ? (

@@ -41,7 +41,7 @@ export function Dropzone({ onFile, error, busy = false }: DropzoneProps) {
           accept(event.dataTransfer.files)
         }}
         className={[
-          'relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed px-5 py-12 text-center transition-all duration-200 sm:py-16',
+          'relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed px-5 py-10 text-center transition-all duration-200 sm:py-14',
           dragging
             ? 'border-amber-400 bg-amber-50/70 ring-4 ring-amber-500/10 dark:border-amber-500/60 dark:bg-amber-500/5'
             : 'border-zinc-300 bg-white/70 shadow-sm hover:border-amber-300 hover:shadow-md dark:border-zinc-700 dark:bg-zinc-900/40 dark:hover:border-amber-500/40',
