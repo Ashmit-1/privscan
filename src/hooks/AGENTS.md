@@ -1,0 +1,9 @@
+# hooks/
+
+Stateful React hooks; the only place UI state machines live.
+
+- `useTheme.ts` — light/dark theme, persisted in `localStorage` and applied to `<html>`.
+- `useOcrJob.ts` — runs one OCR job through `OcrClient`, exposes `idle | running | done | error | cancelled`.
+- `useCopy.ts` — clipboard copy with "Copied" feedback and a legacy fallback.
+
+Hooks may call `lib/` and `features/`; components call hooks. Keep browser APIs guarded for SSR-less builds.
