@@ -41,30 +41,40 @@ export function Dropzone({ onFile, error, busy = false }: DropzoneProps) {
           accept(event.dataTransfer.files)
         }}
         className={[
-          'flex flex-col items-center justify-center rounded-xl border border-dashed px-5 py-10 text-center transition-colors sm:py-14',
+          'relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed px-5 py-12 text-center transition-all duration-200 sm:py-16',
           dragging
-            ? 'border-zinc-900 bg-zinc-100 dark:border-zinc-100 dark:bg-zinc-900'
-            : 'border-zinc-300 bg-white hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900/40 dark:hover:border-zinc-500',
+            ? 'border-amber-400 bg-amber-50/70 ring-4 ring-amber-500/10 dark:border-amber-500/60 dark:bg-amber-500/5'
+            : 'border-zinc-300 bg-white/70 shadow-sm hover:border-amber-300 hover:shadow-md dark:border-zinc-700 dark:bg-zinc-900/40 dark:hover:border-amber-500/40',
           busy ? 'pointer-events-none opacity-60' : '',
         ].join(' ')}
       >
-        <span className="flex size-10 items-center justify-center rounded-full bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-          <UploadIcon className="size-5" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/50 to-transparent"
+        />
+
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-b from-amber-50 to-amber-100 text-amber-600 ring-1 ring-amber-200/70 dark:from-amber-500/15 dark:to-amber-500/5 dark:text-amber-400 dark:ring-amber-500/20">
+          <UploadIcon className="size-5.5" />
         </span>
-        <p className="mt-4 text-sm font-medium">
+
+        <p className="mt-4 text-[15px] font-medium">
           {dragging ? 'Drop to add your document' : 'Drop a document here'}
         </p>
-        <p className="mt-1 max-w-xs text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-          PDF, PNG, JPEG, WebP, TIFF, BMP, GIF or SVG. Up to 100 MB for PDFs, 25 MB for images.
+        <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+          PDF, PNG, JPEG, WebP, TIFF, BMP, GIF or SVG
+          <span className="mx-1.5 text-zinc-300 dark:text-zinc-700">·</span>
+          100 MB PDFs, 25 MB images
         </p>
+
         <button
           type="button"
           onClick={openPicker}
           disabled={busy}
-          className="mt-5 inline-flex h-9 items-center rounded-lg bg-zinc-900 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-700 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+          className="mt-6 inline-flex h-10 items-center rounded-xl bg-amber-500 px-5 text-sm font-semibold text-zinc-950 shadow-sm transition-all hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50"
         >
           {busy ? 'Checking…' : 'Choose file'}
         </button>
+
         <input
           ref={inputRef}
           type="file"
@@ -81,7 +91,7 @@ export function Dropzone({ onFile, error, busy = false }: DropzoneProps) {
       {error ? (
         <p
           role="alert"
-          className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-red-600 dark:text-red-400"
+          className="mt-3 flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm leading-relaxed text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300"
         >
           <AlertIcon className="mt-0.5 size-4 shrink-0" />
           <span>{error}</span>

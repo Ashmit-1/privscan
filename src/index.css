@@ -19,6 +19,17 @@
     }
   }
 
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -26,14 +37,28 @@
 
   body {
     @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+    background-image: radial-gradient(
+      52rem 30rem at 50% -10rem,
+      color-mix(in oklab, var(--color-amber-200) 50%, transparent),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      52rem 30rem at 50% -10rem,
+      color-mix(in oklab, var(--color-amber-500) 9%, transparent),
+      transparent 70%
+    );
   }
 
   ::selection {
-    @apply bg-zinc-900/10 dark:bg-zinc-100/20;
+    @apply bg-amber-200 text-zinc-900 dark:bg-amber-500/30 dark:text-zinc-100;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-zinc-900 dark:outline-zinc-100;
+    @apply outline-2 outline-offset-2 outline-amber-500;
   }
 }
 
