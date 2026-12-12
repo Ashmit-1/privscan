@@ -1,3 +1,5 @@
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react'
+
 const VALUE_PROPS = [
   '100% on-device',
   'No uploads',
@@ -8,6 +10,38 @@ const VALUE_PROPS = [
 
 const FORMATS = ['PDF', 'PNG', 'JPEG', 'WebP', 'TIFF', 'BMP', 'GIF', 'SVG']
 
+/**
+ * How many copies of the content one half of the track needs so that half is
+ * at least as wide as the visible strip. Two halves then loop seamlessly with
+ * `translateX(-50%)` and the strip is never empty.
+ */
+function useCopies(
+  containerRef: RefObject<HTMLDivElement | null>,
+  copyRef: RefObject<HTMLDivElement | null>,
+) {
+  const [copies, setCopies] = useState(2)
+
+  useLayoutEffect(() => {
+    const container = containerRef.current
+    const copy = copyRef.current
+    if (!container || !copy) return
+
+    const update = () => {
+      const unit = copy.getBoundingClientRect().width
+      if (unit <= 0) return
+      setCopies(Math.max(1, Math.ceil(container.clientWidth / unit)))
+    }
+
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(container)
+    observer.observe(copy)
+    return () => observer.disconnect()
+  }, [containerRef, copyRef])
+
+  return copies
+}
+
 interface TapeProps {
   items: string[]
   tone: 'amber' | 'dark'
@@ -16,13 +50,21 @@ interface TapeProps {
 }
 
 function Tape({ items, tone, direction, duration }: TapeProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const copyRef = useRef<HTMLDivElement>(null)
+  const copies = useCopies(containerRef, copyRef)
+
   const animation =
     direction === 'left'
       ? `marquee-left ${duration}s linear infinite`
       : `marquee-right ${duration}s linear infinite`
 
-  const half = (
-    <div className="flex shrink-0 items-center">
+  const copy = (index: number) => (
+    <div
+      key={index}
+      ref={index === 0 ? copyRef : undefined}
+      className="flex shrink-0 items-center"
+    >
       {items.map((item) => (
         <span
           key={item}
@@ -37,6 +79,7 @@ function Tape({ items, tone, direction, duration }: TapeProps) {
 
   return (
     <div
+      ref={containerRef}
       className={[
         'overflow-hidden border-y py-2.5 shadow-sm',
         tone === 'amber'
@@ -48,8 +91,7 @@ function Tape({ items, tone, direction, duration }: TapeProps) {
         className="flex w-max will-change-transform motion-reduce:animate-none"
         style={{ animation }}
       >
-        {half}
-        {half}
+        {Array.from({ length: copies * 2 }, (_, index) => copy(index))}
       </div>
     </div>
   )
