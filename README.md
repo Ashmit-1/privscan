@@ -1,8 +1,12 @@
-# OCRia
+<p align="center">
+  <img src="public/favicon.svg" width="64" height="64" alt="PrivScan logo" />
+</p>
+
+# PrivScan
 
 Turn PDFs and scans into clean Markdown, right in your browser.
 
-OCRia is a small web app that reads text from documents using an OCR model that runs entirely on your device. Drop in a PDF or an image, wait while the pages are processed, and copy the Markdown output. Nothing is uploaded to a server.
+PrivScan is a small web app that reads text from documents using an OCR model that runs entirely on your device. Drop in a PDF or an image, wait while the pages are processed, and copy the Markdown output. Nothing is uploaded to a server.
 
 ## Why
 

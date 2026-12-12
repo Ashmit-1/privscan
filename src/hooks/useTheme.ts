@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
-const STORAGE_KEY = 'ocria-theme'
+const STORAGE_KEY = 'privscan-theme'
 
 function initialTheme(): Theme {
   if (typeof document === 'undefined') return 'light'

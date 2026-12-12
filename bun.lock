@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "deb_llama_ocr",
+      "name": "privscan",
       "dependencies": {
         "@llamaindex/liteparse-wasm": "^2.23.3",
         "@tailwindcss/vite": "^4.3.5",

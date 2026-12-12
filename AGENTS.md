@@ -1,6 +1,6 @@
 # AGENTS.md
 
-OCRia is a browser-only document OCR app: upload a PDF or image, get Markdown back. All inference runs client-side in WebAssembly; there is no backend.
+PrivScan is a browser-only document OCR app: upload a PDF or image, get Markdown back. All inference runs client-side in WebAssembly; there is no backend.
 
 ## Start here
 
