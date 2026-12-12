@@ -6,6 +6,8 @@ The OCR engine bridge. Everything here runs client-side.
 - `ocrClient.ts` — main-thread client that owns the worker, matches message ids to one active job, and exposes `parse` / `cancel` / `dispose`.
 - `types.ts` — the worker message protocol and result types shared by both sides.
 
+OCR runs single-threaded in WASM: expect seconds per scanned page.
+
 Rules: never do OCR on the main thread; never send file bytes anywhere except this worker; keep the model handle alive across jobs (it is expensive to load) but free per-job parsers and sessions.
 
 ## Model files

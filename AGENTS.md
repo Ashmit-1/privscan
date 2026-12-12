@@ -19,5 +19,5 @@ PrivScan is a browser-only document OCR app: upload a PDF or image, get Markdown
 
 - Never add a server or send documents off-device. Privacy is the product.
 - OCR must run in a Web Worker, never on the main thread.
-- Process large PDFs in bounded batches; never load a whole document's output into memory at once.
+- Process large PDFs in bounded WASM batches; the assembled Markdown is returned once at the end.
 - Keep the UI minimal, responsive, and accessible in both light and dark mode.

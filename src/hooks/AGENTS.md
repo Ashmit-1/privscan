@@ -6,4 +6,4 @@ Stateful React hooks; the only place UI state machines live.
 - `useOcrJob.ts` — runs one OCR job through `OcrClient`, exposes `idle | running | done | error | cancelled`.
 - `useCopy.ts` — clipboard copy with "Copied" feedback and a legacy fallback.
 
-Hooks may call `lib/` and `features/`; components call hooks. Keep browser APIs guarded for SSR-less builds.
+Hooks may call `lib/` and `features/`; components call hooks. There is no SSR, but browser APIs (clipboard, localStorage, ResizeObserver) can still be unavailable, so guard them.

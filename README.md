@@ -28,7 +28,7 @@ Anything else is rejected before processing starts, with a clear message.
 3. Press **Extract text** (the first run downloads the OCR models, so it takes a moment).
 4. Copy the Markdown result.
 
-Large documents are processed a few pages at a time, so the browser doesn't run out of memory. You can cancel a run at any point.
+Large documents are processed a few pages at a time, so the browser doesn't run out of memory. You can cancel a run while it's in progress.
 
 ## Running it locally
 
@@ -62,4 +62,4 @@ The output lands in `dist/` and can be hosted on Cloudflare Pages, Vercel, Netli
 
 ## License
 
-The app code in this repository is yours to use. The OCR model weights are licensed separately by their authors (LlamaIndex) under a modified OpenRAIL license.
+The app code is MIT-licensed (see `LICENSE`). The OCR model weights are licensed separately by their authors (LlamaIndex) under a modified OpenRAIL license.
