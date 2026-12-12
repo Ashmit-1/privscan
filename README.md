@@ -55,6 +55,11 @@ The output lands in `dist/` and can be hosted on Cloudflare Pages, Vercel, Netli
 - Handwriting is not reliably supported; the model is built for printed text.
 - OCR speed depends on your device. Expect a few seconds per scanned page.
 
+## Built with
+
+- [LiteParse](https://github.com/run-llama/liteparse) for PDF parsing, layout and Markdown rendering.
+- [OCRia-Nano](https://huggingface.co/llamaindex/OCRia-nano) from LlamaIndex for the OCR models that read your documents on-device.
+
 ## License
 
 The app code in this repository is yours to use. The OCR model weights are licensed separately by their authors (LlamaIndex) under a modified OpenRAIL license.
