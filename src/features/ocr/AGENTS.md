@@ -4,7 +4,7 @@ The OCR engine bridge. Everything here runs client-side.
 
 - `ocr.worker.ts` — Web Worker: initializes the WASM module and OCRia-Nano models, parses documents (whole for images/small PDFs, bounded batches for large ones), reports progress, honors cancellation between batches.
 - `ocrClient.ts` — main-thread client that owns the worker, matches message ids to one active job, and exposes `parse` / `cancel` / `dispose`.
-- `types.ts` — the worker message protocol and result types shared by both sides.
+- `types.ts` — the worker message protocol; result types alias the shared vocabulary in `../jobs.ts`.
 
 OCR runs single-threaded in WASM: expect seconds per scanned page.
 
