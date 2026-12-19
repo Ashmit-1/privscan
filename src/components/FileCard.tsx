@@ -1,12 +1,13 @@
 import { formatBytes } from '../lib/format'
-import type { DocumentKind } from '../lib/validateFile'
-import type { OcrJobState } from '../hooks/useOcrJob'
+import type { DocumentKind, DocumentMode } from '../lib/validateFile'
+import type { JobState } from '../features/jobs'
 import { FileIcon, ImageIcon, XIcon } from './icons'
 
 interface FileCardProps {
   file: File
   kind: DocumentKind
-  status: OcrJobState['status']
+  mode: DocumentMode
+  status: JobState['status']
   onStart: () => void
   onCancel: () => void
   onRemove: () => void
@@ -17,8 +18,15 @@ const primary =
 const secondary =
   'inline-flex h-9 items-center justify-center rounded-xl border border-zinc-300 bg-white px-4 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-transparent dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-800/60'
 
-export function FileCard({ file, kind, status, onStart, onCancel, onRemove }: FileCardProps) {
-  const Icon = kind === 'pdf' ? FileIcon : ImageIcon
+const KIND_LABEL: Record<DocumentKind, string> = {
+  pdf: 'PDF',
+  image: 'Image',
+  office: 'Document',
+  text: 'Text',
+}
+
+export function FileCard({ file, kind, mode, status, onStart, onCancel, onRemove }: FileCardProps) {
+  const Icon = kind === 'image' ? ImageIcon : FileIcon
 
   return (
     <div className="rounded-2xl border border-zinc-200/80 bg-white p-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/40">
@@ -32,7 +40,7 @@ export function FileCard({ file, kind, status, onStart, onCancel, onRemove }: Fi
             {file.name}
           </p>
           <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-            {formatBytes(file.size)} · {kind === 'pdf' ? 'PDF' : 'Image'}
+            {formatBytes(file.size)} · {KIND_LABEL[kind]}
             {status === 'running' ? ' · processing' : ''}
           </p>
         </div>
@@ -52,7 +60,7 @@ export function FileCard({ file, kind, status, onStart, onCancel, onRemove }: Fi
       <div className="mt-4 flex flex-wrap gap-2">
         {status === 'idle' ? (
           <button type="button" onClick={onStart} className={primary}>
-            Extract text
+            {mode === 'fast' ? 'Convert to Markdown' : 'Extract text'}
           </button>
         ) : null}
 

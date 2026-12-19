@@ -91,6 +91,23 @@ export function AlertIcon(props: IconProps) {
   )
 }
 
+export function BoltIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M13 2 4.5 13.5H11l-1 8.5 9-12h-6.5z" />
+    </Icon>
+  )
+}
+
+export function ScanIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4" />
+      <path d="M4 12h16" />
+    </Icon>
+  )
+}
+
 export function LockIcon(props: IconProps) {
   return (
     <Icon {...props}>

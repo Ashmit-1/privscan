@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react'
-import type { OcrJobState } from '../hooks/useOcrJob'
+import type { JobState } from '../features/jobs'
 import { formatDuration } from '../lib/format'
+import type { DocumentMode } from '../lib/validateFile'
 import { CopyButton } from './CopyButton'
 import { AlertIcon } from './icons'
 
 interface OutputPanelProps {
-  state: OcrJobState
+  state: JobState
+  mode: DocumentMode
 }
 
 function Panel({ children }: { children: ReactNode }) {
@@ -16,7 +18,7 @@ function Panel({ children }: { children: ReactNode }) {
   )
 }
 
-export function OutputPanel({ state }: OutputPanelProps) {
+export function OutputPanel({ state, mode }: OutputPanelProps) {
   if (state.status === 'idle') return null
 
   if (state.status === 'running') {
@@ -25,17 +27,27 @@ export function OutputPanel({ state }: OutputPanelProps) {
       progress.stage === 'parsing' && progress.totalPages > 0
         ? Math.min(100, Math.round((progress.page / progress.totalPages) * 100))
         : 0
+    const title =
+      progress.stage === 'loading-engine'
+        ? 'Preparing the engine'
+        : progress.stage === 'converting'
+          ? 'Converting to Markdown'
+          : `Reading page ${progress.page} of ${progress.totalPages}`
+    const hint =
+      progress.stage === 'parsing'
+        ? 'Pages are processed in small batches so memory stays bounded.'
+        : progress.stage === 'converting'
+          ? 'Reading the document’s text layer. No OCR, so it’s quick.'
+          : mode === 'ocr'
+            ? 'The first run downloads the model files once; later runs use the browser cache.'
+            : 'Loading the on-device converter.'
 
     return (
       <Panel>
         <div className="p-5 sm:p-6" aria-live="polite">
           <div className="flex items-center gap-2.5">
             <span className="size-2 animate-pulse rounded-full bg-amber-500" />
-            <p className="text-sm font-medium">
-              {progress.stage === 'loading-engine'
-                ? 'Preparing the OCR engine'
-                : `Reading page ${progress.page} of ${progress.totalPages}`}
-            </p>
+            <p className="text-sm font-medium">{title}</p>
             {progress.stage === 'parsing' ? (
               <span className="ml-auto text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
                 {percent}%
@@ -44,7 +56,7 @@ export function OutputPanel({ state }: OutputPanelProps) {
           </div>
 
           <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-zinc-200/80 dark:bg-zinc-800">
-            {progress.stage === 'loading-engine' ? (
+            {progress.stage !== 'parsing' ? (
               <div className="h-full w-1/3 animate-[indeterminate_1.4s_ease-in-out_infinite] rounded-full bg-gradient-to-r from-amber-400 to-amber-500" />
             ) : (
               <div
@@ -55,9 +67,7 @@ export function OutputPanel({ state }: OutputPanelProps) {
           </div>
 
           <p className="mt-3 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-            {progress.stage === 'loading-engine'
-              ? 'The first run downloads the model files once; later runs use the browser cache.'
-              : 'Pages are processed in small batches so memory stays bounded.'}
+            {hint}
           </p>
         </div>
       </Panel>
@@ -104,7 +114,11 @@ export function OutputPanel({ state }: OutputPanelProps) {
           <span className="size-1.5 self-center rounded-full bg-amber-500" />
           <h2 className="text-sm font-semibold">Markdown</h2>
           <span className="text-xs text-zinc-500 dark:text-zinc-400">
-            {result.totalPages} {result.totalPages === 1 ? 'page' : 'pages'} ·{' '}
+            {mode === 'fast' ? 'Fast · no OCR' : 'OCR'}
+            {result.totalPages > 0
+              ? ` · ${result.totalPages} ${result.totalPages === 1 ? 'page' : 'pages'}`
+              : ''}
+            {' · '}
             {formatDuration(elapsedMs)}
           </span>
         </div>

@@ -1,14 +1,15 @@
 import { useRef, useState } from 'react'
-import { ACCEPTED_INPUT } from '../lib/validateFile'
+import { acceptedInput, modeFormats, type DocumentMode } from '../lib/validateFile'
 import { AlertIcon, UploadIcon } from './icons'
 
 interface DropzoneProps {
+  mode: DocumentMode
   onFile: (file: File) => void
   error?: string | null
   busy?: boolean
 }
 
-export function Dropzone({ onFile, error, busy = false }: DropzoneProps) {
+export function Dropzone({ mode, onFile, error, busy = false }: DropzoneProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const dragDepth = useRef(0)
   const [dragging, setDragging] = useState(false)
@@ -61,9 +62,9 @@ export function Dropzone({ onFile, error, busy = false }: DropzoneProps) {
           {dragging ? 'Drop to add your document' : 'Drop a document here'}
         </p>
         <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-          PDF, PNG, JPEG, WebP, TIFF, BMP, GIF or SVG
+          {modeFormats(mode)}
           <span className="mx-1.5 text-zinc-300 dark:text-zinc-700">·</span>
-          100 MB PDFs, 25 MB images
+          {mode === 'fast' ? 'up to 100 MB' : '100 MB PDFs, 25 MB images'}
         </p>
 
         <button
@@ -78,7 +79,7 @@ export function Dropzone({ onFile, error, busy = false }: DropzoneProps) {
         <input
           ref={inputRef}
           type="file"
-          accept={ACCEPTED_INPUT}
+          accept={acceptedInput(mode)}
           className="sr-only"
           tabIndex={-1}
           onChange={(event) => {
