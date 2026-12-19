@@ -5,6 +5,7 @@
     "": {
       "name": "privscan",
       "dependencies": {
+        "@firecrawl/anydoc-wasm": "^0.2.5",
         "@llamaindex/liteparse-wasm": "^2.23.3",
         "@tailwindcss/vite": "^4.3.5",
         "react": "^19.3.1",
@@ -23,6 +24,8 @@
     },
   },
   "packages": {
+    "@firecrawl/anydoc-wasm": ["@firecrawl/anydoc-wasm@0.2.5", "", {}, "sha512-h1nQMVlc5+TKPx1NP2NGZ0bdvP7Bkh7I47Dpu66Jw63U9foZGDSj6y61OxM3aRlpfqIdWbFeGXiUzgNjN6GQXg=="],
+
     "@jridgewell/gen-mapping": ["@jridgewell/gen-mapping@0.3.13", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA=="],
 
     "@jridgewell/remapping": ["@jridgewell/remapping@2.3.5", "", { "dependencies": { "@jridgewell/gen-mapping": "^0.3.5", "@jridgewell/trace-mapping": "^0.3.24" } }, "sha512-LI9u/+laYG4Ds1TDKSJW2YPrIlcVYOwi2fUC6xB43lueCjgxV4lffOCZCtYFiH6TNOX+tQKXx97T4IKHbhyHEQ=="],

@@ -1,32 +1,11 @@
 import type { DocumentKind } from '../../lib/validateFile'
+import type { JobFailure, JobOutcome, JobProgress, JobSuccess } from '../jobs'
 
-/** What the worker reports while a document is being processed. */
-export type OcrProgress =
-  | { stage: 'loading-engine' }
-  | { stage: 'parsing'; page: number; totalPages: number }
-
-export interface OcrSuccess {
-  /** Markdown for the whole document. */
-  markdown: string
-  /** Pages in the source document. */
-  totalPages: number
-  /** Pages that produced output (may be fewer than total for images). */
-  parsedPages: number
-  /** True when the output came from several bounded batches. */
-  batched: boolean
-}
-
-export interface OcrFailure {
-  /** User-facing message, safe to render as-is. */
-  message: string
-  /** Short technical detail for the console, never shown by default. */
-  detail?: string
-}
-
-export type OcrOutcome =
-  | { status: 'done'; result: OcrSuccess }
-  | { status: 'error'; error: OcrFailure }
-  | { status: 'cancelled' }
+// OCR speaks the shared job vocabulary; these aliases keep the worker protocol readable.
+export type OcrProgress = JobProgress
+export type OcrSuccess = JobSuccess
+export type OcrFailure = JobFailure
+export type OcrOutcome = JobOutcome
 
 export interface ParseRequest {
   type: 'parse'
